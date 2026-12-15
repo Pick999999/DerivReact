@@ -41,6 +41,12 @@ const apps = [
     action: "EXPLORER",
   },
   {
+    name: "DerivTrade2026",
+    icon: "derivtrade",
+    type: "app",
+    action: "DERIVTRADE",
+  },
+  {
     name: "Browser",
     icon: "edge",
     type: "app",

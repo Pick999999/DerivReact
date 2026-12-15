@@ -15,6 +15,7 @@ var { taskbar, desktop, pinned, recent } = {
     "Unescape",
     "Recycle Bin",
     "File Explorer",
+    "DerivTrade2026",
     "Store",
     "Browser",
     "Github",
@@ -56,6 +57,10 @@ var { taskbar, desktop, pinned, recent } = {
 
 if (desktop.includes("Buy me a coffee") === false) {
   desktop.push("Buy me a coffee");
+}
+
+if (desktop.includes("DerivTrade2026") === false) {
+  desktop.push("DerivTrade2026");
 }
 
 export const taskApps = icons.filter((x) => taskbar.includes(x.name));

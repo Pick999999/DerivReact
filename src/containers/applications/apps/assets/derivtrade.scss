@@ -1,0 +1,471 @@
+.derivTradeApp {
+  background: var(--wintheme, #f3f3f3);
+  color: rgb(var(--txt_clr-rgb));
+  font-family: var(--app-font);
+  font-size: var(--app-font-size, 14px);
+
+  .windowScreen {
+    height: 100%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .dtToolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgb(0 0 0 / 10%);
+    background: rgb(255 255 255 / 60%);
+    flex-wrap: wrap;
+  }
+
+  .dtNavBtns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .dtIconBtn {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: rgb(var(--txt_clr-rgb));
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+
+    &:hover:not(:disabled) {
+      background: rgb(0 0 0 / 7%);
+    }
+
+    &.active {
+      background: rgb(0 0 0 / 10%);
+      border-color: rgb(0 0 0 / 14%);
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+
+  .dtBreadcrumb {
+    flex: 1;
+    min-width: 180px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 10px;
+    border-radius: 5px;
+    border: 1px solid rgb(0 0 0 / 14%);
+    background: rgb(255 255 255 / 85%);
+    overflow: hidden;
+
+    .dtSep {
+      opacity: 0.5;
+      font-size: 13px;
+    }
+
+    .dtCrumbBtn {
+      background: transparent;
+      border: none;
+      color: rgb(var(--txt_clr-rgb));
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.92em;
+
+      &:hover {
+        background: rgb(0 0 0 / 7%);
+      }
+
+      &.active {
+        font-weight: 600;
+      }
+    }
+  }
+
+  .dtActions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dtSearch {
+    width: 170px;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 5px;
+    border: 1px solid rgb(0 0 0 / 14%);
+    background: rgb(255 255 255 / 85%);
+    color: rgb(var(--txt_clr-rgb));
+    font-size: 0.9em;
+  }
+
+  .dtOpenLiveBtn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 5px;
+    border: none;
+    background: var(--clrPrm, #0067c0);
+    color: #fff;
+    font-size: 0.88em;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  .dtBody {
+    flex: 1;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .dtSidebar {
+    width: 220px;
+    flex-shrink: 0;
+    border-right: 1px solid rgb(0 0 0 / 10%);
+    padding: 8px 6px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgb(255 255 255 / 35%);
+
+    .dtSideLabel {
+      font-size: 0.78em;
+      font-weight: 600;
+      opacity: 0.55;
+      padding: 10px 10px 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .dtSideItem {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: rgb(var(--txt_clr-rgb));
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.9em;
+
+      img {
+        flex-shrink: 0;
+      }
+
+      &:hover {
+        background: rgb(0 0 0 / 6%);
+      }
+
+      &.active {
+        background: rgb(0 103 192 / 14%);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .dtMain {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+  }
+
+  .dtBanner {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    background: rgb(255 193 7 / 18%);
+    border: 1px solid rgb(255 193 7 / 40%);
+    font-size: 0.88em;
+
+    &.dtError {
+      background: rgb(239 68 68 / 15%);
+      border-color: rgb(239 68 68 / 35%);
+    }
+  }
+
+  .dtEmpty {
+    padding: 40px 20px;
+    text-align: center;
+    opacity: 0.65;
+  }
+
+  .dtGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 10px;
+  }
+
+  .dtCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 12px 8px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s ease, border-color 0.12s ease;
+
+    &:hover {
+      background: rgb(0 0 0 / 5%);
+    }
+
+    &.selected {
+      background: rgb(0 103 192 / 12%);
+      border-color: rgb(0 103 192 / 40%);
+    }
+
+    .dtCardIcon {
+      position: relative;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .dtWebDot {
+      position: absolute;
+      bottom: -2px;
+      right: -8px;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: #0ea5e9;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .dtCardName {
+      font-size: 0.88em;
+      font-weight: 500;
+      word-break: break-word;
+      line-height: 1.25;
+      max-width: 100%;
+    }
+
+    .dtCardMeta {
+      font-size: 0.76em;
+      opacity: 0.6;
+      margin-top: 2px;
+    }
+  }
+
+  .dtFileTile {
+    width: 44px;
+    height: 48px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: #64748b;
+
+    &.ext-html {
+      background: #ea580c;
+    }
+    &.ext-php {
+      background: #4f46e5;
+    }
+    &.ext-js {
+      background: #ca8a04;
+    }
+    &.ext-css {
+      background: #0284c7;
+    }
+    &.ext-json {
+      background: #0f766e;
+    }
+    &.ext-doc {
+      background: #475569;
+    }
+  }
+
+  .dtList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    .dtListHeader,
+    .dtListRow {
+      display: grid;
+      grid-template-columns: minmax(180px, 2fr) 80px 100px 100px 90px;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      font-size: 0.9em;
+    }
+
+    .dtListHeader {
+      font-weight: 600;
+      opacity: 0.65;
+      border-bottom: 1px solid rgb(0 0 0 / 10%);
+      border-radius: 0;
+    }
+
+    .dtListRow {
+      cursor: pointer;
+
+      &:hover {
+        background: rgb(0 0 0 / 5%);
+      }
+
+      &.selected {
+        background: rgb(0 103 192 / 12%);
+      }
+    }
+
+    .dtListName {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .dtMiniBadge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 34px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #fff;
+      background: #64748b;
+
+      &.ext-html {
+        background: #ea580c;
+      }
+      &.ext-php {
+        background: #4f46e5;
+      }
+      &.ext-js {
+        background: #ca8a04;
+      }
+      &.ext-css {
+        background: #0284c7;
+      }
+      &.ext-json {
+        background: #0f766e;
+      }
+    }
+
+    .dtRowLinkBtn {
+      border: 1px solid rgb(0 103 192 / 35%);
+      background: transparent;
+      color: var(--clrPrm, #0067c0);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 0.82em;
+      cursor: pointer;
+
+      &:hover {
+        background: rgb(0 103 192 / 12%);
+      }
+    }
+  }
+
+  .dtStatusBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 14px;
+    border-top: 1px solid rgb(0 0 0 / 10%);
+    background: rgb(255 255 255 / 55%);
+    font-size: 0.8em;
+    opacity: 0.8;
+
+    .dtHint {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+body[data-theme="dark"] .derivTradeApp {
+  background: #1f1f1f;
+
+  .dtToolbar,
+  .dtStatusBar {
+    background: rgb(255 255 255 / 4%);
+    border-color: rgb(255 255 255 / 10%);
+  }
+
+  .dtSidebar {
+    background: rgb(255 255 255 / 2%);
+    border-color: rgb(255 255 255 / 10%);
+
+    .dtSideItem:hover {
+      background: rgb(255 255 255 / 7%);
+    }
+
+    .dtSideItem.active {
+      background: rgb(96 205 255 / 18%);
+    }
+  }
+
+  .dtBreadcrumb,
+  .dtSearch {
+    background: rgb(255 255 255 / 7%);
+    border-color: rgb(255 255 255 / 14%);
+    color: #f3f3f3;
+  }
+
+  .dtIconBtn:hover:not(:disabled) {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .dtIconBtn.active {
+    background: rgb(255 255 255 / 15%);
+    border-color: rgb(255 255 255 / 20%);
+  }
+
+  .dtCard:hover,
+  .dtList .dtListRow:hover {
+    background: rgb(255 255 255 / 6%);
+  }
+
+  .dtCard.selected,
+  .dtList .dtListRow.selected {
+    background: rgb(96 205 255 / 16%);
+    border-color: rgb(96 205 255 / 45%);
+  }
+
+  .dtList .dtListHeader {
+    border-color: rgb(255 255 255 / 10%);
+  }
+
+  .dtList .dtRowLinkBtn {
+    color: #60cdff;
+    border-color: rgb(96 205 255 / 40%);
+  }
+}
