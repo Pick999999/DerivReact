@@ -13,7 +13,8 @@
 }
 
 .settingsApp .restWindow {
-  font-size: 14px;
+  font-size: var(--app-font-size, 14px);
+  font-family: var(--app-font);
   height: 100%;
 
   container-type: inline-size;
@@ -277,6 +278,324 @@
       }
     }
 
+    .appearancePanel {
+      width: min(100%, 1000px);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+
+      .appearancePreviewCard {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 20px;
+        padding: 16px;
+        border-radius: 6px;
+        background: rgb(255 255 255 / 67%);
+        border: 1px solid rgb(0 0 0 / 10%);
+
+        .previewWall {
+          width: 220px;
+          height: 130px;
+          object-fit: cover;
+          border-radius: 8px;
+          border: 4px solid #1f1f1f;
+          flex-shrink: 0;
+        }
+
+        .previewInfo {
+          flex: 1;
+          min-width: 220px;
+
+          h3 {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 4px;
+          }
+
+          .previewBadges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+          }
+        }
+      }
+
+      .appBadge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 0.8em;
+        font-weight: 500;
+        background: rgb(0 0 0 / 6%);
+        color: rgb(var(--txt_clr-rgb));
+        border: 1px solid rgb(0 0 0 / 10%);
+      }
+
+      .controlTile {
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        background: rgb(255 255 255 / 67%);
+        border-radius: 4px;
+        padding: 14px 18px 14px 0;
+        border: 1px solid rgb(0 0 0 / 10%);
+
+        .settingsIcon {
+          margin-top: 2px;
+          flex-shrink: 0;
+        }
+
+        .controlContent {
+          flex: 1;
+          min-width: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+
+        .controlTitle {
+          font-weight: 500;
+          margin-bottom: 2px;
+        }
+
+        .controlRowBetween {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+      }
+
+      .themeSwitchRow {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 220px));
+        gap: 10px;
+
+        .themeOption {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 10px 12px;
+          border-radius: 6px;
+          border: 1px solid rgb(0 0 0 / 14%);
+          background: rgb(255 255 255 / 80%);
+          color: rgb(var(--txt_clr-rgb));
+          cursor: pointer;
+          text-align: left;
+          transition: border-color 0.15s ease, box-shadow 0.15s ease,
+            background 0.15s ease;
+
+          &:hover {
+            background: rgb(255 255 255 / 95%);
+          }
+
+          &.active {
+            border-color: var(--clrPrm);
+            box-shadow: 0 0 0 1px var(--clrPrm);
+          }
+
+          span strong {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95em;
+          }
+
+          span small {
+            display: block;
+            color: rgb(var(--txt_clr-rgb) / 65%);
+            font-size: 0.8em;
+          }
+
+          .themeSwatch {
+            width: 34px;
+            height: 24px;
+            border-radius: 4px;
+            flex-shrink: 0;
+            border: 1px solid rgb(0 0 0 / 15%);
+          }
+
+          .lightSwatch {
+            background: linear-gradient(135deg, #ffffff 0%, #e6f2ff 55%, #c7e0ff 100%);
+          }
+
+          .darkSwatch {
+            background: linear-gradient(135deg, #1b1d24 0%, #2a3142 55%, #0f172a 100%);
+          }
+        }
+      }
+
+      .settingSelect {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgb(0 0 0 / 15%);
+        border-bottom: 1px solid rgb(0 0 0 / 28%);
+        color: rgb(var(--txt_clr-rgb));
+        height: 34px;
+        min-width: 210px;
+        padding: 0 10px;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+      .fontSampleBox {
+        padding: 10px 12px;
+        border-radius: 5px;
+        border: 1px dashed rgb(0 0 0 / 16%);
+        background: rgb(255 255 255 / 55%);
+        color: rgb(var(--txt_clr-rgb));
+        line-height: 1.5;
+      }
+
+      .sizeBadgeRow {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .sliderRow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        .sliderLabel {
+          font-size: 0.85em;
+          color: rgb(var(--txt_clr-rgb) / 65%);
+          min-width: 20px;
+          text-align: center;
+        }
+
+        .sizeSlider {
+          flex: 1;
+          accent-color: var(--clrPrm);
+          cursor: pointer;
+          height: 4px;
+        }
+      }
+
+      .presetRow {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+
+        .presetBtn {
+          padding: 4px 12px;
+          border-radius: 4px;
+          border: 1px solid rgb(0 0 0 / 14%);
+          background: rgb(255 255 255 / 75%);
+          color: rgb(var(--txt_clr-rgb));
+          cursor: pointer;
+          font-size: 0.85em;
+
+          &:hover {
+            background: rgb(255 255 255 / 95%);
+          }
+
+          &.active {
+            background: var(--clrPrm);
+            border-color: var(--clrPrm);
+            color: var(--alt-txt);
+          }
+        }
+      }
+
+      .bgActionBtns {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .primaryBtn {
+        background: var(--clrPrm);
+        color: var(--alt-txt);
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 6px 14px;
+        font-size: 0.88em;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+          opacity: 0.92;
+        }
+      }
+
+      .ghostBtn {
+        background: rgb(255 255 255 / 75%);
+        color: rgb(var(--txt_clr-rgb));
+        border: 1px solid rgb(0 0 0 / 15%);
+        border-radius: 4px;
+        padding: 6px 12px;
+        font-size: 0.88em;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+          background: rgb(255 255 255 / 95%);
+        }
+      }
+
+      .bgUrlForm {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+
+        .bgUrlInput {
+          flex: 1;
+          min-width: 200px;
+          height: 34px;
+          padding: 0 10px;
+          border-radius: 4px;
+          border: 1px solid rgb(0 0 0 / 16%);
+          border-bottom: 1px solid var(--clrPrm);
+          background: rgb(255 255 255 / 90%);
+          color: rgb(var(--txt_clr-rgb));
+        }
+      }
+
+      .bgStatusText {
+        font-size: 0.85em;
+        color: var(--clrPrm);
+      }
+
+      .wallGallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+        gap: 8px;
+
+        .wallThumb {
+          border: 2px solid transparent;
+          border-radius: 6px;
+          padding: 0;
+          overflow: hidden;
+          background: transparent;
+          cursor: pointer;
+          height: 64px;
+          transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+
+          &:hover {
+            transform: translateY(-1px);
+          }
+
+          &.selected {
+            border-color: var(--clrPrm);
+            box-shadow: 0 0 0 2px var(--bg);
+          }
+        }
+      }
+    }
+
     .accountsTop {
       display: flex;
       gap: 16px;
@@ -486,6 +805,64 @@ body[data-theme="dark"] .settingsApp {
 
       &:hover {
         background: rgb(255 255 255 / 5%);
+      }
+    }
+
+    main .tilesCont .appearancePanel {
+      .appearancePreviewCard,
+      .controlTile {
+        background: rgb(255 255 255 / 5%);
+        border-color: rgb(255 255 255 / 8%);
+      }
+
+      .appBadge {
+        background: rgb(255 255 255 / 8%);
+        border-color: rgb(255 255 255 / 12%);
+      }
+
+      .themeSwitchRow .themeOption {
+        background: rgb(255 255 255 / 6%);
+        border-color: rgb(255 255 255 / 12%);
+
+        &:hover {
+          background: rgb(255 255 255 / 12%);
+        }
+      }
+
+      .settingSelect {
+        background: rgb(255 255 255 / 8%);
+        border-color: rgb(255 255 255 / 12%);
+
+        option {
+          background: var(--bg);
+          color: rgb(var(--txt_clr-rgb));
+        }
+      }
+
+      .fontSampleBox {
+        background: rgb(255 255 255 / 4%);
+        border-color: rgb(255 255 255 / 14%);
+      }
+
+      .presetRow .presetBtn,
+      .ghostBtn {
+        background: rgb(255 255 255 / 8%);
+        border-color: rgb(255 255 255 / 14%);
+
+        &:hover {
+          background: rgb(255 255 255 / 14%);
+        }
+      }
+
+      .bgUrlForm .bgUrlInput {
+        background: rgb(255 255 255 / 7%);
+        border-color: rgb(255 255 255 / 14%);
+        border-bottom-color: var(--clrPrm);
+        color: rgb(var(--txt_clr-rgb));
+
+        &::placeholder {
+          color: rgb(var(--txt_clr-rgb) / 50%);
+        }
       }
     }
 

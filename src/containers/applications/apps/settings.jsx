@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { changeTheme } from "../../../actions";
-import { Image, ToolBar } from "../../../utils/general";
+import { ToolBar } from "../../../utils/general";
+import { resolveWallpaperUrl } from "../../background";
+import AppearanceControls from "./assets/AppearanceControls";
 import LangSwitch from "./assets/Langswitch";
 import "./assets/settings.scss";
 import data from "./assets/settingsData.json";
 
 export const Settings = () => {
   const wnapp = useSelector((state) => state.apps.settings);
-  const theme = useSelector((state) => state.setting.person.theme);
   const dispatch = useDispatch();
 
   const wall = useSelector((state) => state.wallpaper);
@@ -17,30 +17,6 @@ export const Settings = () => {
   const [nav, setNav] = useState("");
   const [updating, setUpdating] = useState(false);
   const [upmodalOpen, setUpmodalOpen] = useState(false);
-
-  const themechecker = {
-    default: "light",
-    dark: "dark",
-    ThemeA: "dark",
-    ThemeB: "dark",
-    ThemeD: "light",
-    ThemeC: "light",
-  };
-
-  const handleWallAndTheme = (e) => {
-    var payload = e.target.dataset.payload;
-    var theme_nxt = themechecker[payload.split("/")[0]],
-      src = payload;
-
-    if (theme_nxt != theme) {
-      changeTheme();
-    }
-
-    dispatch({
-      type: "WALLSET",
-      payload: src,
-    });
-  };
 
   const userName = useSelector((state) => state.setting.person.name);
 
@@ -123,7 +99,7 @@ export const Settings = () => {
                             <div key={i} className={e.type}>
                               <div className="left">
                                 <img
-                                  src={`img/wallpaper/${wall.src}`}
+                                  src={resolveWallpaperUrl(wall.src)}
                                   alt=""
                                   className="device_img"
                                 />
@@ -201,36 +177,22 @@ export const Settings = () => {
                               </div>
                             </div>
                           );
-                        case "personaliseTop":
+                        case "appearanceShortcut":
                           return (
-                            <div key={i} className="personaliseTop">
-                              <img
-                                className="mainImg"
-                                src={`img/wallpaper/${wall.src}`}
-                                alt=""
-                              />
+                            <div
+                              key={i}
+                              className="tile handcr"
+                              onClick={() => setPage("Personalisation")}
+                            >
+                              <span className="settingsIcon">{e.icon}</span>
                               <div>
-                                <h3>Select a theme to apply</h3>
-                                <div className="bgBox">
-                                  {wall.themes.map((e, i) => {
-                                    return (
-                                      <Image
-                                        key={i}
-                                        className={
-                                          wall.src.includes(e) ? "selected" : ""
-                                        }
-                                        src={`img/wallpaper/${e}/img0.jpg`}
-                                        ext
-                                        onClick={handleWallAndTheme}
-                                        click="WALLSET"
-                                        payload={`${e}/img0.jpg`}
-                                      />
-                                    );
-                                  })}
-                                </div>
+                                <p>{e.name}</p>
+                                <p className="tile_desc">{e.desc}</p>
                               </div>
                             </div>
                           );
+                        case "personaliseTop":
+                          return <AppearanceControls key={i} />;
                         case "accountsTop":
                           return (
                             <div key={i} className="accountsTop ">
@@ -315,8 +277,21 @@ export const Settings = () => {
                         case "tile":
                         case "tile square":
                         case "tile thin-blue":
+                          const isAppearanceLink =
+                            e.name === "Display" ||
+                            e.name === "Background" ||
+                            e.name === "Colours" ||
+                            e.name === "Themes";
                           return (
-                            <div key={e.name} className={e.type}>
+                            <div
+                              key={e.name}
+                              className={`${e.type}${isAppearanceLink ? " handcr" : ""}`}
+                              onClick={
+                                isAppearanceLink
+                                  ? () => setPage("Personalisation")
+                                  : undefined
+                              }
+                            >
                               <span className="settingsIcon">{e.icon}</span>
                               <div>
                                 <p>{e.name}</p>

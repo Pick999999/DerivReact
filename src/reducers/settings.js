@@ -20,6 +20,8 @@ const defState = {
     name: "Blue Edge",
     theme: "light",
     color: "blue",
+    font: "system",
+    fontSize: 14,
   },
   devices: {
     bluetooth: false,

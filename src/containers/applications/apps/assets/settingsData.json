@@ -4,6 +4,12 @@
       "type": "sysTop"
     },
     {
+      "type": "appearanceShortcut",
+      "name": "Appearance (Theme, Font, Font Size, Background)",
+      "desc": "Switch Bright / Dark theme, change font family & size, pick or upload background image",
+      "icon": ""
+    },
+    {
       "type": "tile",
       "name": "Display",
       "desc": "Monitor, brightness, night light, display profile",

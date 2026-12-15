@@ -1,5 +1,6 @@
-var wps = localStorage.getItem("wps") || 0;
+var wps = Number(localStorage.getItem("wps")) || 0;
 var locked = localStorage.getItem("locked");
+var customBg = localStorage.getItem("customBg") || "";
 
 const walls = [
   "default/img0.jpg",
@@ -26,8 +27,10 @@ const themes = ["default", "dark", "ThemeA", "ThemeB", "ThemeD", "ThemeC"];
 
 const defState = {
   themes: themes,
+  walls: walls,
   wps: wps,
-  src: walls[wps],
+  src: customBg || walls[wps] || walls[0],
+  customBg: customBg,
   locked: !(locked == "false"),
   booted: false || import.meta.env.MODE == "development",
   act: "",
@@ -44,12 +47,14 @@ const wallReducer = (state = defState, action) => {
         dir: 0,
       };
     case "WALLNEXT":
-      var twps = (state.wps + 1) % walls.length;
+      var twps = (Number(state.wps) + 1) % walls.length;
+      localStorage.removeItem("customBg");
       localStorage.setItem("wps", twps);
       return {
         ...state,
         wps: twps,
         src: walls[twps],
+        customBg: "",
       };
     case "WALLALOCK":
       return {
@@ -82,23 +87,43 @@ const wallReducer = (state = defState, action) => {
       };
     case "WALLSET":
       var isIndex = !Number.isNaN(parseInt(action.payload)),
-        wps = 0,
+        nextWps = 0,
         src = "";
 
+      localStorage.removeItem("customBg");
       if (isIndex) {
-        wps = localStorage.getItem("wps");
-        src = walls[wps] ? walls[wps] : walls[0];
+        nextWps = Number(action.payload);
+        if (nextWps < 0 || nextWps >= walls.length) nextWps = 0;
+        localStorage.setItem("wps", nextWps);
+        src = walls[nextWps] ? walls[nextWps] : walls[0];
       } else {
         const idx = walls.findIndex((item) => item === action.payload);
-        localStorage.setItem("wps", idx);
+        nextWps = idx >= 0 ? idx : 0;
+        localStorage.setItem("wps", nextWps);
         src = action.payload;
-        wps = walls[idx];
       }
 
       return {
         ...state,
-        wps: wps,
+        wps: nextWps,
         src: src,
+        customBg: "",
+      };
+    case "WALLCUSTOM":
+      var customUrl = (action.payload || "").trim();
+      if (customUrl) {
+        try {
+          localStorage.setItem("customBg", customUrl);
+        } catch (err) {
+          // Quota exceeded for very large data URLs; keep in memory for this session
+        }
+      } else {
+        localStorage.removeItem("customBg");
+      }
+      return {
+        ...state,
+        customBg: customUrl,
+        src: customUrl || walls[state.wps] || walls[0],
       };
     default:
       return state;

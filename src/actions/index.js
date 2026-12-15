@@ -176,6 +176,59 @@ export const getTreeValue = (obj, path) => {
   return tdir;
 };
 
+export const APP_FONTS = {
+  system: {
+    label: "System Default (Segoe UI)",
+    stack:
+      '-apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif',
+  },
+  sarabun: {
+    label: "Sarabun (ไทย / อังกฤษ)",
+    stack: '"Sarabun", "Segoe UI", sans-serif',
+  },
+  prompt: {
+    label: "Prompt (ไทย / อังกฤษ)",
+    stack: '"Prompt", "Segoe UI", sans-serif',
+  },
+  kanit: {
+    label: "Kanit (ไทย / อังกฤษ)",
+    stack: '"Kanit", "Segoe UI", sans-serif',
+  },
+  noto: {
+    label: "Noto Sans Thai",
+    stack: '"Noto Sans Thai", "Segoe UI", sans-serif',
+  },
+  inter: {
+    label: "Inter",
+    stack: '"Inter", "Segoe UI", sans-serif',
+  },
+  roboto: {
+    label: "Roboto",
+    stack: '"Roboto", "Segoe UI", sans-serif',
+  },
+  mono: {
+    label: "JetBrains Mono",
+    stack: '"JetBrains Mono", Consolas, monospace',
+  },
+};
+
+export const applyAppearance = (person = {}) => {
+  const fontKey = person.font && APP_FONTS[person.font] ? person.font : "system";
+  const fontSize = Math.min(22, Math.max(11, Number(person.fontSize) || 14));
+  const root = document.documentElement;
+  root.style.setProperty("--app-font", APP_FONTS[fontKey].stack);
+  root.style.setProperty("--app-font-size", `${fontSize}px`);
+  root.style.fontSize = `${fontSize}px`;
+};
+
+export const setThemeMode = (nextTheme) => {
+  const thm = nextTheme === "dark" ? "dark" : "light";
+  const icon = thm === "light" ? "sun" : "moon";
+  document.body.dataset.theme = thm;
+  store.dispatch({ type: "STNGTHEME", payload: thm });
+  store.dispatch({ type: "PANETHEM", payload: icon });
+};
+
 export const changeTheme = () => {
   var thm = store.getState().setting.person.theme,
     thm = thm == "light" ? "dark" : "light";
@@ -184,7 +237,9 @@ export const changeTheme = () => {
   document.body.dataset.theme = thm;
   store.dispatch({ type: "STNGTHEME", payload: thm });
   store.dispatch({ type: "PANETHEM", payload: icon });
-  store.dispatch({ type: "WALLSET", payload: thm == "light" ? 0 : 1 });
+  if (!store.getState().wallpaper.customBg) {
+    store.dispatch({ type: "WALLSET", payload: thm == "light" ? 0 : 1 });
+  }
 };
 
 const loadWidget = async () => {
@@ -235,18 +290,27 @@ const loadWidget = async () => {
 export const loadSettings = () => {
   var sett = localStorage.getItem("setting") || "{}";
   sett = JSON.parse(sett);
+  const defSett = store.getState().setting;
 
   if (sett.person == null) {
-    sett = JSON.parse(JSON.stringify(store.getState().setting));
+    sett = JSON.parse(JSON.stringify(defSett));
     if (
       window.matchMedia &&
       window.matchMedia("(prefers-color-scheme: dark)").matches
     ) {
       sett.person.theme = "dark";
     }
+  } else {
+    sett.person = {
+      ...defSett.person,
+      ...sett.person,
+    };
   }
 
-  if (sett.person.theme != "light") changeTheme();
+  const thm = sett.person.theme === "dark" ? "dark" : "light";
+  document.body.dataset.theme = thm;
+  store.dispatch({ type: "PANETHEM", payload: thm === "light" ? "sun" : "moon" });
+  applyAppearance(sett.person);
 
   store.dispatch({ type: "SETTLOAD", payload: sett });
   if (import.meta.env.MODE != "development") {

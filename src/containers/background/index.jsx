@@ -4,6 +4,12 @@ import Battery from "../../components/shared/Battery";
 import { Icon, Image } from "../../utils/general";
 import "./back.scss";
 
+export const resolveWallpaperUrl = (src) => {
+  if (!src) return "img/wallpaper/default/img0.jpg";
+  if (/^(https?:|data:|blob:|\/)/i.test(src)) return src;
+  return `img/wallpaper/${src}`;
+};
+
 export const Background = () => {
   const wall = useSelector((state) => state.wallpaper);
   const dispatch = useDispatch();
@@ -12,7 +18,7 @@ export const Background = () => {
     <div
       className="background"
       style={{
-        backgroundImage: `url(img/wallpaper/${wall.src})`,
+        backgroundImage: `url("${resolveWallpaperUrl(wall.src)}")`,
       }}
     ></div>
   );
