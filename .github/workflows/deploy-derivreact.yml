@@ -1,0 +1,68 @@
+name: Build & Deploy DerivReact
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: derivreact-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Package clean source archive
+        run: |
+          mkdir -p build/source
+          git archive --format=zip -o build/source/DerivReact-source.zip HEAD
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: derivreact-build
+          path: build/
+          retention-days: 7
+
+      - name: Deploy build and source to server via FTP
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_REMOTE_DIR: ${{ secrets.FTP_REMOTE_DIR }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::notice::Build succeeded! FTP Secrets (FTP_HOST, FTP_PORT, FTP_USER, FTP_PASSWORD) are not set yet, so FTP deploy was skipped."
+            exit 0
+          fi
+          PORT="${FTP_PORT:-2002}"
+          REMOTE_DIR="${FTP_REMOTE_DIR:-/domains/lovetoshopmall.com/public_html/DerivReact}"
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$FTP_USER","$FTP_PASSWORD" -p "$PORT" "$FTP_HOST" <<EOF
+          set ftp:ssl-allow no
+          set ftp:passive-mode on
+          set net:timeout 30
+          set net:max-retries 3
+          mirror -R --verbose --parallel=4 --no-perms --exclude-glob "*.map" build/ "$REMOTE_DIR"
+          bye
+          EOF
